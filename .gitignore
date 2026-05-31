@@ -1,0 +1,91 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+venv/
+env/
+ENV/
+rl-env/
+rl-learning/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+*.ipynb
+
+# PyTorch
+*.pth
+*.pt
+
+# TensorFlow
+*.pb
+saved_model/
+
+# Logs
+logs/
+*.log
+runs/
+wandb/
+
+# Checkpoints
+checkpoints/
+*.ckpt
+
+# Videos
+*.mp4
+*.avi
+videos/
+
+# Data
+data/
+*.pkl
+*.pickle
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Large files
+*.zip
+*.tar.gz
+*.h5
+
+# Experiment results
+results/
+experiments/
+
+# ROMs (for legal reasons)
+*.nes
+*.sfc
+*.gba
+*.rom

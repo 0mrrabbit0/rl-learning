@@ -1,0 +1,72 @@
+hands-to-rl/
+├── README.md                               # 项目总览与使用说明
+├── QUICKSTART.md                           # 快速开始指南
+├── .gitignore                              # Git 忽略文件配置
+│
+├── chapters/                               # 按章节组织的学习内容
+│   ├── ch01-intro/                        # 第1章：强化学习基础
+│   │   ├── notes.md                       # 学习笔记模板
+│   │   └── exercises/                     # 代码练习目录
+│   ├── ch02-bandits/                      # 第2章：多臂老虎机
+│   │   ├── notes.md
+│   │   └── exercises/
+│   ├── ch03-mdp/                          # 第3章：马尔可夫决策过程
+│   │   ├── notes.md
+│   │   └── exercises/
+│   ├── ch04-dp/                           # 第4章：动态规划
+│   │   ├── notes.md
+│   │   └── exercises/
+│   ├── ch05-mc/                           # 第5章：蒙特卡洛方法
+│   │   ├── notes.md
+│   │   └── exercises/
+│   ├── ch06-td/                           # 第6章：时序差分学习
+│   │   ├── notes.md
+│   │   └── exercises/
+│   ├── ch07-sarsa-qlearning/              # 第7章：Sarsa 和 Q-learning
+│   │   ├── notes.md
+│   │   └── exercises/
+│   ├── ch08-dqn/                          # 第8章：DQN 及其改进
+│   │   ├── notes.md
+│   │   └── exercises/
+│   ├── ch09-policy-gradient/              # 第9章：策略梯度方法
+│   │   ├── notes.md
+│   │   └── exercises/
+│   ├── ch10-actor-critic/                 # 第10章：Actor-Critic
+│   │   ├── notes.md
+│   │   └── exercises/
+│   ├── ch11-ppo-trpo/                     # 第11章：PPO 和 TRPO
+│   │   ├── notes.md
+│   │   └── exercises/
+│   ├── ch12-model-based/                  # 第12章：基于模型的方法
+│   │   ├── notes.md
+│   │   └── exercises/
+│   └── ch13-advanced-projects/            # 第13章：综合实战项目
+│       ├── notes.md
+│       └── exercises/
+│
+├── projects/                               # 实战项目
+│   ├── mario/                             # 超级马里奥通关 AI
+│   │   └── README.md
+│   ├── kirby/                             # 星之卡比 AI
+│   │   └── README.md
+│   └── custom/                            # 自定义项目
+│       └── README.md
+│
+├── references/                             # 参考资料汇总
+│   ├── papers.md                          # 经典论文列表
+│   └── resources.md                       # 学习资源汇总
+│
+├── utils/                                  # 通用工具代码
+│   └── README.md                          # 工具说明
+│
+└── docs/                                   # 文档
+    ├── learning-plan.md                   # 详细学习计划
+    ├── progress-tracker.md                # 学习进度跟踪
+    ├── qa-log.md                          # 问答记录
+    └── environment-setup.md               # 环境配置指南
+
+总计：
+- 13 个章节，每章包含 notes.md 和 exercises/ 目录
+- 3 个项目模板（mario, kirby, custom）
+- 完整的文档体系
+- 参考资料库
