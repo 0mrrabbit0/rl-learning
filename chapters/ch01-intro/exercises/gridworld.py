@@ -118,6 +118,39 @@ def random_avoid_trap_policy_v2(state):
             safe_actions.append(action)
     return random.choice(safe_actions)
 
+class LearningAvoidPolicy:
+    """
+    经验学习策略：通过试错记住哪些状态是危险的
+
+    核心思路：
+    - 一开始什么都不知道，随机走
+    - 掉进陷阱后，把陷阱位置记到 blacklist 里
+    - 之后的 episode 中，随机走但避开 blacklist 中的状态
+    - 不需要人告诉地图全貌，agent 自己从经验中学习
+    """
+
+    def __init__(self):
+        self.blacklist = set()
+
+    def policy(self, state):
+        """根据当前 blacklist 选择安全的随机动作"""
+        row, col = state
+        safe_actions = []
+        for action, (dr, dc) in GridWorld.ACTIONS.items():
+            new_row = max(0, min(4, row + dr))
+            new_col = max(0, min(4, col + dc))
+            if (new_row, new_col) not in self.blacklist:
+                safe_actions.append(action)
+        if safe_actions:
+            return random.choice(safe_actions)
+        return random.randint(0, 3)
+
+    def learn_from_episode(self, final_state, last_step_reward, done):
+        """episode 结束后，如果因为大额负奖励而结束，就记住这个位置"""
+        if done and last_step_reward <= -1.0:
+            self.blacklist.add(final_state)
+
+
 def greedy_policy(state):
     """
     贪心策略：总是朝终点方向走
@@ -223,6 +256,70 @@ if __name__ == "__main__":
     print(f"躲避策略v1   - 平均奖励: {sum(avoid_v1_rewards)/len(avoid_v1_rewards):+.2f}")
     print(f"躲避策略v2   - 平均奖励: {sum(avoid_v2_rewards)/len(avoid_v2_rewards):+.2f}")
     print(f"贪心策略     - 平均奖励: {sum(greedy_rewards)/len(greedy_rewards):+.2f}")
+
+    # --- 实验4：经验学习策略 ---
+    print()
+    print("=" * 50)
+    print("实验4：经验学习策略（从试错中学会避开陷阱）")
+    print("=" * 50)
+
+    learner = LearningAvoidPolicy()
+    learning_rewards = []
+    learning_outcomes = []  # 'goal', 'trap', 'timeout'
+
+    for ep in range(1000):
+        state = env.reset()
+        total_reward = 0
+        steps = 0
+        last_reward = 0
+        ep_done = False
+
+        while True:
+            action = learner.policy(state)
+            next_state, reward, done = env.step(action)
+            total_reward += reward
+            last_reward = reward
+            ep_done = done
+            steps += 1
+            state = next_state
+            if done or steps >= 100:
+                break
+
+        learner.learn_from_episode(state, last_reward, ep_done)
+        learning_rewards.append(total_reward)
+
+        if state == env.goal:
+            learning_outcomes.append('goal')
+        elif state == env.trap:
+            learning_outcomes.append('trap')
+        else:
+            learning_outcomes.append('timeout')
+
+    first_100 = learning_rewards[:100]
+    last_100 = learning_rewards[-100:]
+    print(f"前 100 局平均奖励:  {sum(first_100)/len(first_100):+.2f}")
+    print(f"后 100 局平均奖励:  {sum(last_100)/len(last_100):+.2f}")
+    print(f"全部 1000 局平均:   {sum(learning_rewards)/len(learning_rewards):+.2f}")
+    print(f"学到的危险状态:     {learner.blacklist}")
+
+    first_trap = None
+    for i, outcome in enumerate(learning_outcomes):
+        if outcome == 'trap':
+            first_trap = i + 1
+            break
+
+    if first_trap:
+        print(f"第一次掉进陷阱:    第 {first_trap} 局")
+        after_learn = learning_outcomes[first_trap:]
+        trap_again = sum(1 for o in after_learn if o == 'trap')
+        goal_count = sum(1 for o in after_learn if o == 'goal')
+        timeout_count = sum(1 for o in after_learn if o == 'timeout')
+        total_after = len(after_learn)
+        print(f"学会后的表现({total_after}局): "
+              f"到终点 {goal_count} | 掉陷阱 {trap_again} | 超时 {timeout_count}")
+    else:
+        print("运气太好，1000 局都没掉进陷阱！")
+
     print()
     print("思考：")
     print("1. 贪心策略的平均奖励是多少？它会掉进陷阱吗？")
